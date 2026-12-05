@@ -1,6 +1,6 @@
 # 06: Roadmap, decisions, risks
 
-_Updated 26 Nov 2026. All planned experiments are complete; the manuscript is in preparation._
+_Updated 4 Dec 2026. All planned experiments are complete; the manuscript is in preparation for the Journal of Computational Neuroscience._
 
 ## 1. Experiments: status
 
@@ -12,7 +12,7 @@ _Updated 26 Nov 2026. All planned experiments are complete; the manuscript is in
 | 4 | Deep (EEGNet) benchmark, faces vs scrambled × 16 subjects | Done (14 Nov) | `results/real_data/2026-11-14_deep_and_robustness_16_subjects.md` |
 | 5 | Robustness: EEG or MEG corrupted on 20 % / 40 % of trials (LDA, faces vs scrambled) | Done (14 Nov) | same report as 4 |
 | 6 | Related work 2025–2026 | Done (14 Nov) | `docs/07_related_work_2025-2026.md` |
-| 7 | Offline checks: all comparisons without sub-16; above-chance test for famous vs unfamiliar | Done (18 Nov) | `results/real_data/2026-11-18_offline_checks.md` |
+| 7 | Offline checks: all comparisons without sub-16; above-chance test for famous vs unfamiliar | Done (18 Nov; extended to the EEGNet robustness conditions on 5 Dec) | `results/real_data/2026-11-18_offline_checks.md`, `results/real_data/2026-12-04_offline_checks.md` |
 | 8 | Robustness with EEGNet experts: EEG or MEG corrupted on 40 % of trials, faces vs scrambled | Done (20–26 Nov) | `results/real_data/2026-11-26_deep_robustness_16_subjects.md` |
 
 ## 2. Out of scope for this paper (future work)
@@ -29,14 +29,14 @@ These were decided against to keep the experiments strictly to what the paper ne
 
 | # | Step | Status |
 |---|---|---|
-| 1 | Decide the target venue and format of the paper | After the literature review |
+| 1 | Decide the target venue and format of the paper | Decided (4 Dec): *Journal of Computational Neuroscience* (Springer) |
 | 2 | Paper outline, to be validated by the supervisor | To do |
 | 3 | Figures: main accuracy figure (LDA vs EEGNet), robustness figure, gate-choice figure | To do |
 | 4 | Writing: Methods (full draft: `docs/04_methods.md`, 18 Nov), Results, Discussion, Introduction | Methods drafted |
-| 5 | Sensitivity check without sub-16 | Done (18 Nov) for the 14 Nov results: no conclusion changes. Not yet run for the EEGNet robustness conditions (offline, no GPU needed) |
-| 6 | Deep literature review: candidate list under review, then `docs/08_literature_review.md` | In progress |
-| 7 | Name of the method ("NeuroSwitch" proposed; the name is already used by commercial products outside research) | To decide |
-| 8 | Framing of the robustness result: with EEGNet experts, the switches are level with late fusion under corruption but do not beat it (with LDA, the learned gate beats every fixed strategy) | To decide with the supervisor; README to be updated accordingly |
+| 5 | Sensitivity check without sub-16 | Done (18 Nov) for the 14 Nov results: no conclusion changes. EEGNet robustness conditions: done (5 Dec), no conclusion changes (`results/real_data/2026-12-04_offline_checks.md`) |
+| 6 | Deep literature review: candidate list under review, then `docs/08_literature_review.md` | In progress: the supervisor is reviewing the candidates (4 Dec) |
+| 7 | Name of the method and title of the paper | Name kept: **NeuroSwitch** (4 Dec). Proposed title, to be confirmed by the supervisor: *NeuroSwitch: when to trust EEG, MEG, or both? Trial-wise modality switching for robust simultaneous M/EEG decoding* |
+| 8 | Framing of the robustness result | Decided (4 Dec): "With LDA experts, the NeuroSwitch learned gate outperforms every fixed strategy when one modality is degraded. With EEGNet experts, it matches the best fixed strategy (late fusion) and outperforms early fusion and the single modalities. Across both decoders, it is the only method that never falls significantly below the best fixed strategy in any degraded condition." README updated |
 
 ## 4. Points to report in the paper
 
@@ -55,4 +55,5 @@ These were decided against to keep the experiments strictly to what the paper ne
 | Reviewers ask for generalisation beyond one dataset | State it as a limitation; name Cogitate as the next dataset |
 | Reviewers question synthetic corruption | Describe the corruption model precisely; propose real sensor failures as future work |
 | Files on the server's temporary storage deleted (~30 days) | All result files are already synced to this repository; the raw data can be re-downloaded from OpenNeuro |
-| Reviewers note that, with EEGNet experts, the switch does not beat late fusion under corruption | Report both expert types in full; framing to be agreed with the supervisor |
+| Reviewers note that, with EEGNet experts, the switch does not beat late fusion under corruption | Report both expert types in full, with the framing agreed on 4 Dec (LDA result as the main result; EEGNet as confirmation) |
+| Scope of the journal: methodology papers must yield computational or biological insight | Introduction and Discussion emphasise what the method shows about the information carried by EEG and MEG, not only accuracy |

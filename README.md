@@ -4,7 +4,7 @@
 Supervisor: **Dr Rajat Sharma**, Head of Department, GD Goenka University  
 Joint paper in preparation.
 
-_Status: experiments completed (14 November 2026); manuscript in preparation._
+_Status: experiments completed (26 November 2026); manuscript in preparation for the Journal of Computational Neuroscience._
 
 ---
 
@@ -48,7 +48,7 @@ The switch is compared with the two classic recipes:
    - **faces vs scrambled images:** a strong brain response;
    - **famous vs unfamiliar faces:** a subtle one.
 5. **Benchmark with a deep decoder** (EEGNet) on faces vs scrambled, to see whether the conclusions depend on the type of classifier.
-6. **Robustness test.** One modality (EEG or MEG) was deliberately corrupted on 20 % or 40 % of the trials, to see which strategy copes with a degraded signal.
+6. **Robustness test.** One modality (EEG or MEG) was deliberately corrupted on part of the trials, to see which strategy copes with a degraded signal: 20 % or 40 % of the trials with the classical decoder, 40 % with EEGNet.
 
 Every comparison is paired, using the same trials, folds and participants, and is tested across the 16 participants. The switch is always trained without access to the test data. The conclusions are unchanged when the participant with the most rejected trials is left out.
 
@@ -74,15 +74,22 @@ Faces vs scrambled, balanced accuracy (%), mean over 16 participants:
   - classical decoder: learned switch level with early fusion;
   - EEGNet: confidence switch level with late fusion; the learned switch is 0.6 point below it, but 1.7 points above early fusion.
 
-**3. When one signal degrades, the learned switch beats every fixed recipe.**
+**3. When one signal degrades, the learned switch stays at the level of the best fixed recipe, whatever the decoder.**
 
-| Condition | Early fusion | Late fusion | Learned switch |
+With LDA experts, the NeuroSwitch learned gate outperforms every fixed strategy when one modality is degraded. With EEGNet experts, it matches the best fixed strategy (late fusion) and outperforms early fusion and the single modalities. Across both decoders, it is the only method that never falls significantly below the best fixed strategy in any degraded condition.
+
+| Decoder and condition | Early fusion | Late fusion | Learned switch |
 |---|---|---|---|
-| Clean data | 87.4 | 82.1 | **87.7** |
-| EEG corrupted (20 % / 40 % of trials) | 83.5 / 84.0 | 77.5 / 73.3 | **86.0 / 85.8** |
-| MEG corrupted (20 % / 40 % of trials) | 83.9 / 81.2 | 79.1 / 76.7 | **85.2 / 83.5** |
+| Classical, clean data | 87.4 | 82.1 | **87.7** |
+| Classical, EEG corrupted (20 % / 40 % of trials) | 83.5 / 84.0 | 77.5 / 73.3 | **86.0 / 85.8** |
+| Classical, MEG corrupted (20 % / 40 % of trials) | 83.9 / 81.2 | 79.1 / 76.7 | **85.2 / 83.5** |
+| EEGNet, clean data | 89.1 | **91.5** | 90.8 |
+| EEGNet, EEG corrupted (40 % of trials) | 86.7 | **88.5** | 88.3 |
+| EEGNet, MEG corrupted (40 % of trials) | 77.0 | **84.3** | 84.0 |
 
-The learned switch beats early fusion in all four corrupted conditions, in 14–15 of 16 participants. It also visibly **moves away from the damaged signal**: when EEG is corrupted, it hands more trials to the MEG expert, and when MEG is corrupted, it hands more to the EEG expert.
+- With the classical decoder, the learned switch beats early fusion in all four corrupted conditions, in 14–15 of 16 participants, while late fusion collapses.
+- With EEGNet, the learned switch is level with late fusion (−0.2 point, not significant, in both conditions) and beats early fusion by +1.7 and +7.1 points, in all 16 participants.
+- In both cases it visibly **moves away from the damaged signal**: when EEG is corrupted, it hands more trials to the MEG expert, and when MEG is corrupted, it hands more to the EEG expert.
 
 **4. There is no hidden "perfect switch" on clean data.** EEG and MEG often make mistakes on different trials. That leaves room, in theory, for a perfect switch that would always pick the right expert. But the size of that room is what chance alone would produce, so the errors cannot be predicted from the signals. This explains why no switch can do much better than the best fusion on clean data.
 
@@ -94,14 +101,14 @@ The learned switch beats early fusion in all four corrupted conditions, in 14–
 |---|---|---|
 | H1 | The switch beats EEG alone and MEG alone | **Supported** against EEG (both problems) and against MEG (faces vs scrambled, both decoders). For famous vs unfamiliar, the gain over MEG is not significant. |
 | H2 | It beats late fusion | **Supported with the classical decoder** (+5.6 points, 16/16 participants). **Not with EEGNet**, where late fusion is the best fixed recipe. |
-| H3 | It is as accurate as early fusion and more robust | **Supported.** Level on clean data; better with a corrupted modality (+1.4 to +2.4 points). |
+| H3 | It is as accurate as the best fixed recipe and more robust | **Supported with the classical decoder:** level with early fusion on clean data, better with a corrupted modality (+1.4 to +2.4 points). **With EEGNet:** as robust as late fusion, the best fixed recipe (difference not significant), and more robust than early fusion (+1.7 and +7.1 points). |
 | H4 | Its choices are interpretable | **Partly supported.** It follows signal quality. A source-level explanation is left for future work. |
 
 ## What it means
 
 **No single way of combining EEG and MEG is best in every situation.** A learned switch is a safe default:
 - it stays close to the best fixed recipe whatever the decoder;
-- it is the only method that keeps its accuracy when one of the two signals degrades.
+- it is the only method that never falls significantly below the best fixed recipe when one of the two signals degrades, whichever decoder is used.
 
 The gains on clean data are small. The main value of switching is **robustness**, not a higher peak accuracy.
 
@@ -109,7 +116,7 @@ The gains on clean data are small. The main value of switching is **robustness**
 
 - **One dataset:** a single site, a single visual task, 16 participants.
 - **Synthetic corruption:** the robustness test uses artificial artifacts, not real sensor failures.
-- **Partial deep benchmark:** the deep decoder was evaluated on one problem only.
+- **Partial deep benchmark:** the deep decoder was evaluated on one problem only, and its robustness at one corruption level (40 %).
 - **Within-person decoding only:** models were trained and tested within each participant.
 
 ## Next steps

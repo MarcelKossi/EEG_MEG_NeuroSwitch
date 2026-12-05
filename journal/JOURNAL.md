@@ -227,3 +227,20 @@ Entries are chronological. Each one records what was done, problems and how they
 - No GPU computation is needed anymore for this paper.
 - To decide with the supervisor: how to frame the robustness result now that it depends on the type of expert, before updating the README.
 - To decide: running the sensitivity analysis without sub-16 on the two EEGNet robustness conditions (offline).
+
+---
+
+## 4–5 Dec 2026: Decisions with the supervisor; sensitivity analysis completed
+
+**Decisions**
+- **Target journal:** *Journal of Computational Neuroscience* (Springer). Its scope asks methodology papers to yield computational or biological insight, so the Introduction and Discussion will stress what the method shows about the information carried by EEG and MEG.
+- **Method name:** NeuroSwitch is kept.
+- **Proposed title**, to be confirmed by the supervisor: *NeuroSwitch: when to trust EEG, MEG, or both? Trial-wise modality switching for robust simultaneous M/EEG decoding*.
+- **Framing of the robustness result:** the LDA result is the main result, and the EEGNet result confirms it. Wording agreed: "With LDA experts, the NeuroSwitch learned gate outperforms every fixed strategy when one modality is degraded. With EEGNet experts, it matches the best fixed strategy (late fusion) and outperforms early fusion and the single modalities. Across both decoders, it is the only method that never falls significantly below the best fixed strategy in any degraded condition." The README was updated accordingly.
+- **Literature review:** the supervisor is reviewing the candidate articles.
+
+**Sensitivity analysis without sub-16, extended to the EEGNet robustness conditions (5 Dec)**
+- Same script and tests as on 18 Nov, run on `results/raw/`; the seven experiments checked on 18 Nov give identical output.
+- With 15 subjects, the learned gate stays level with late fusion (−0.2 point, n.s., in both conditions) and beats early fusion (+1.7 and +7.2 points, 15/15 subjects).
+- Every paired comparison of the paper has now been repeated without sub-16, and none changes. Report: `results/real_data/2026-12-04_offline_checks.md`.
+

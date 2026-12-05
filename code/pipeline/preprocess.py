@@ -40,7 +40,7 @@ import traceback
 
 import numpy as np
 
-# keep each worker from grabbing all 128 cores
+# keep each worker from grabbing all CPU cores
 for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
     os.environ.setdefault(_v, "4")
 
