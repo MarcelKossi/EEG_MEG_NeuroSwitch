@@ -4,7 +4,7 @@
 Supervisor: **Dr Rajat Sharma**, Head of Department, GD Goenka University  
 Joint paper in preparation.
 
-_Status: experiments completed (26 November 2026); manuscript in preparation for the Journal of Computational Neuroscience._
+_Status (updated 5 December 2026): all experiments completed (26 November 2026); sensitivity analysis completed for every result (5 December 2026)._
 
 ---
 
@@ -50,7 +50,7 @@ The switch is compared with the two classic recipes:
 5. **Benchmark with a deep decoder** (EEGNet) on faces vs scrambled, to see whether the conclusions depend on the type of classifier.
 6. **Robustness test.** One modality (EEG or MEG) was deliberately corrupted on part of the trials, to see which strategy copes with a degraded signal: 20 % or 40 % of the trials with the classical decoder, 40 % with EEGNet.
 
-Every comparison is paired, using the same trials, folds and participants, and is tested across the 16 participants. The switch is always trained without access to the test data. The conclusions are unchanged when the participant with the most rejected trials is left out.
+Every comparison is paired, using the same trials, folds and participants, and is tested across the 16 participants. The switch is always trained without access to the test data. Every comparison, including the deep robustness test, was repeated without the participant with the most rejected trials (sub-16, 24.4 % of trials rejected): no conclusion changes.
 
 ## What we found
 
@@ -90,6 +90,7 @@ With LDA experts, the NeuroSwitch learned gate outperforms every fixed strategy 
 - With the classical decoder, the learned switch beats early fusion in all four corrupted conditions, in 14–15 of 16 participants, while late fusion collapses.
 - With EEGNet, the learned switch is level with late fusion (−0.2 point, not significant, in both conditions) and beats early fusion by +1.7 and +7.1 points, in all 16 participants.
 - In both cases it visibly **moves away from the damaged signal**: when EEG is corrupted, it hands more trials to the MEG expert, and when MEG is corrupted, it hands more to the EEG expert.
+- These results do not depend on one participant. Without sub-16 (15 participants), the EEGNet learned switch is still level with late fusion (−0.2 point, not significant, in both conditions) and still beats early fusion (+1.7 and +7.2 points) in all 15 participants.
 
 **4. There is no hidden "perfect switch" on clean data.** EEG and MEG often make mistakes on different trials. That leaves room, in theory, for a perfect switch that would always pick the right expert. But the size of that room is what chance alone would produce, so the errors cannot be predicted from the signals. This explains why no switch can do much better than the best fusion on clean data.
 
@@ -118,6 +119,7 @@ The gains on clean data are small. The main value of switching is **robustness**
 - **Synthetic corruption:** the robustness test uses artificial artifacts, not real sensor failures.
 - **Partial deep benchmark:** the deep decoder was evaluated on one problem only, and its robustness at one corruption level (40 %).
 - **Within-person decoding only:** models were trained and tested within each participant.
+- **Small run-to-run variation of the deep decoder:** GPU computations were not forced to be deterministic. When retrained with the same data and seeds, the MEG EEGNet expert differed slightly in 5 of 16 participants (up to 1.4 points); the group mean barely moved (88.3 vs 88.4 %).
 
 ## Next steps
 
