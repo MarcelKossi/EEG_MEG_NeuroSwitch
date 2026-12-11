@@ -108,6 +108,7 @@ When EEG is corrupted, the gate moves trials towards the MEG expert (MEG share 1
 2. **With one modality corrupted, the learned gate beats every fixed strategy, including early fusion** (+1.4 to +2.4 points, 14–15/16 subjects, Holm p ≤ 0.0003). This supports **H3**. Late fusion and the confidence switch degrade the most, because a corrupted expert can still be confidently wrong.
 3. **The gate re-routes trials away from the corrupted modality**, which shows that its decisions follow signal quality (H4, first evidence).
 4. **No predictable complementarity on clean data.** The oracle stays at the level expected from independent errors, with both classifiers.
+   _Note (10 Dec 2026): comparing the oracle with the value expected under independent errors measures how the EEG and MEG errors depend on each other (here, positively correlated errors), not whether those errors can be predicted from the signals. Read this point as "no complementarity beyond chance". The numbers above are unchanged._
 5. **EEGNet benefits EEG most** (+10.1 points over LDA) and narrows the EEG–MEG gap from 9.3 to 7.0 points.
 
 **Limitations:**

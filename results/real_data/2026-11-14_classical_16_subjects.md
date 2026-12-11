@@ -99,6 +99,7 @@
 3. **H2 is supported for faces vs scrambled.** Late fusion, which weighs a weak EEG equally, falls 5.6 points below the learned gate. For famous vs unfamiliar the difference is not significant.
 4. **No gain over early fusion** in either task (+0.3 and −0.3, n.s.), which reproduces the feasibility study. On clean data, a regularised linear model fed with all channels already exploits both modalities. A confidence-based switch is even worse than early fusion (−3.1).
 5. **No predictable complementarity.** In both tasks, the oracle's headroom is what independent errors would produce by chance (gap of 0.5 and 1.0 points).
+   _Note (10 Dec 2026): comparing the oracle with the value expected under independent errors measures how the EEG and MEG errors depend on each other (here, positively correlated errors), not whether those errors can be predicted from the signals. Read this point as "no complementarity beyond chance". The numbers above are unchanged._
 6. **Metric caveat.** ROC-AUC is not comparable between switches and single models, because a switch's score mixes the probability scales of different experts. Balanced accuracy is therefore the primary metric.
 
 **Next:** robustness experiment (H3), in which EEG or MEG is corrupted on 20 % or 40 % of trials.

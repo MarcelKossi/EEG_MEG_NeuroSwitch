@@ -1,6 +1,6 @@
 # 04: Materials and Methods
 
-_Draft of the Methods section of the paper, 18 Nov 2026, updated 26 Nov 2026. It describes exactly what `code/pipeline/` v1.2 does. Author–year citations; the format will be adapted once the journal is chosen._
+_Draft of the Methods section of the paper, 18 Nov 2026, updated 10 Dec 2026. It describes exactly what `code/pipeline/` v1.2 does. Author–year citations; the format will be adapted once the journal is chosen._
 
 ---
 
@@ -122,8 +122,9 @@ The switching models choose between the EEG, MEG and fused experts. MAG and GRAD
 
 **Classifier.**
 - Features were standardised.
-- They were then rotated by a principal component analysis that kept all components. The rotation is lossless; it projects the data onto the subspace spanned by the training trials and only speeds up the next step.
-- Classification used linear discriminant analysis with Ledoit–Wolf shrinkage of the covariance (Ledoit and Wolf, 2004; Blankertz et al., 2011) and equal class priors.
+- They were then rotated by a principal component analysis that kept all components. The rotation loses no information: it projects the data onto the subspace spanned by the training trials, which makes the next step much faster.
+- Classification used linear discriminant analysis with equal class priors (Blankertz et al., 2011). The covariance of each class was shrunk towards its own diagonal with the Ledoit–Wolf estimate (Ledoit and Wolf, 2004), and the two class covariances were averaged with equal weights (scikit-learn implementation).
+- Because this shrinkage is computed in the rotated space, the rotation is not strictly neutral for the classifier, although it removes no information.
 
 ### 2.5.2 Deep experts
 
@@ -165,6 +166,7 @@ Each switching model selects one expert among {EEG, MEG, fused} and outputs that
   - (i) the confidences of the three experts, 2|p_k − 0.5|;
   - (ii) six signal-quality features, two per sensor type (EEG, magnetometers, gradiometers): the logarithm of the median baseline standard deviation across channels, and the logarithm of the largest peak-to-peak amplitude across channels.
 - On a test trial, the gate uses the expert with the highest predicted probability of being correct.
+- Because the gate is trained to predict correctness, it maximises accuracy (the proportion of trials classified correctly), not balanced accuracy, the primary metric (Section 2.10).
 - If an expert was correct on all, or none, of the gate's training trials, its probability was set to that constant.
 - Ties were broken in favour of the fused expert, then MEG.
 
@@ -173,7 +175,8 @@ Each switching model selects one expert among {EEG, MEG, fused} and outputs that
 **Oracle (upper bound only).**
 - A trial counts as correct if either the EEG or the MEG expert classifies it correctly. A three-expert version is reported as well.
 - The oracle is not a usable model. We report it next to the accuracy two experts would reach by chance if their errors were independent, 1 − (1 − acc_EEG)(1 − acc_MEG).
-- When the observed oracle does not exceed this value, the two modalities make different errors, but those errors cannot be predicted from the signals.
+- The observed oracle equals this value minus the covariance of the two experts' errors. An oracle at or below the independence value therefore means that EEG and MEG tend to fail on the same trials: their errors are not more complementary than chance.
+- This comparison measures how the errors of the two experts depend on each other. It does not show whether a switch can predict those errors from the signals.
 
 ## 2.8 Validation
 
@@ -205,7 +208,7 @@ To test whether the switching models cope with a degraded modality, we simulated
   - a Gaussian random walk over the 201 samples, standardised to zero mean and unit variance;
   - multiplied by a random spatial weight for each channel;
   - scaled to five times that channel's median within-trial standard deviation.
-- For MEG, both magnetometers and gradiometers were corrupted.
+- For MEG, both magnetometers and gradiometers were corrupted, each with its own random walk and its own spatial weights.
 - The random generator was seeded per participant, so every model saw exactly the same corrupted trials.
 
 **What changes and what does not.**
@@ -225,6 +228,7 @@ To test whether the switching models cope with a degraded modality, we simulated
   - accuracy;
   - the share of test trials assigned to each expert by the learned gate;
   - the proportion of trials classified correctly by EEG only or by MEG only.
+- The oracle is reported as balanced accuracy in the result tables, like every other model. Its comparison with the value expected under independent errors uses accuracy, because that value is computed from the accuracies of the two experts.
 - ROC AUC is not used to compare switching models with single models. A switch combines probabilities from different experts, whose scales are not calibrated against each other, so its ranking-based AUC is not comparable with that of a single model.
 
 **Paired comparisons.**

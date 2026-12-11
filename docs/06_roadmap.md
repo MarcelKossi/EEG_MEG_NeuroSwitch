@@ -1,6 +1,6 @@
 # 06: Roadmap, decisions, risks
 
-_Updated 4 Dec 2026. All planned experiments are complete; the manuscript is in preparation for the Journal of Computational Neuroscience._
+_Updated 10 Dec 2026. All planned experiments are complete; the manuscript is in preparation for the Journal of Neural Engineering._
 
 ## 1. Experiments: status
 
@@ -29,7 +29,7 @@ These were decided against to keep the experiments strictly to what the paper ne
 
 | # | Step | Status |
 |---|---|---|
-| 1 | Decide the target venue and format of the paper | Decided (4 Dec): *Journal of Computational Neuroscience* (Springer) |
+| 1 | Decide the target venue and format of the paper | Decided (10 Dec): *Journal of Neural Engineering* (IOP Publishing) |
 | 2 | Paper outline, to be validated by the supervisor | To do |
 | 3 | Figures: main accuracy figure (LDA vs EEGNet), robustness figure, gate-choice figure | To do |
 | 4 | Writing: Methods (full draft: `docs/04_methods.md`, 18 Nov), Results, Discussion, Introduction | Methods drafted |
@@ -56,4 +56,3 @@ These were decided against to keep the experiments strictly to what the paper ne
 | Reviewers question synthetic corruption | Describe the corruption model precisely; propose real sensor failures as future work |
 | Files on the server's temporary storage deleted (~30 days) | All result files are already synced to this repository; the raw data can be re-downloaded from OpenNeuro |
 | Reviewers note that, with EEGNet experts, the switch does not beat late fusion under corruption | Report both expert types in full, with the framing agreed on 4 Dec (LDA result as the main result; EEGNet as confirmation) |
-| Scope of the journal: methodology papers must yield computational or biological insight | Introduction and Discussion emphasise what the method shows about the information carried by EEG and MEG, not only accuracy |

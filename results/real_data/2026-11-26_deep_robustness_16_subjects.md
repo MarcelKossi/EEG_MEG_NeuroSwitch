@@ -142,6 +142,7 @@ Mean balanced accuracy (%). LDA values from the 14 Nov report (section 2) and fr
    - EEG corrupted: EEG share 16 → 6 %, MEG share 38 → 58 %;
    - MEG corrupted: MEG share 38 → 22 %, EEG share 16 → 54 %.
 6. **No predictable complementarity.** In every condition, the oracle stays below the value expected from independent errors.
+   _Note (10 Dec 2026): comparing the oracle with the value expected under independent errors measures how the EEG and MEG errors depend on each other (here, positively correlated errors), not whether those errors can be predicted from the signals. Read this point as "no complementarity beyond chance". The numbers above are unchanged._
 
 **Hypothesis H3** (as accurate as early fusion and more robust):
 - With LDA, it was supported (14 Nov).

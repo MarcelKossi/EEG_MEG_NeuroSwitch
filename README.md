@@ -92,7 +92,7 @@ With LDA experts, the NeuroSwitch learned gate outperforms every fixed strategy 
 - In both cases it visibly **moves away from the damaged signal**: when EEG is corrupted, it hands more trials to the MEG expert, and when MEG is corrupted, it hands more to the EEG expert.
 - These results do not depend on one participant. Without sub-16 (15 participants), the EEGNet learned switch is still level with late fusion (−0.2 point, not significant, in both conditions) and still beats early fusion (+1.7 and +7.2 points) in all 15 participants.
 
-**4. There is no hidden "perfect switch" on clean data.** EEG and MEG often make mistakes on different trials. That leaves room, in theory, for a perfect switch that would always pick the right expert. But the size of that room is what chance alone would produce, so the errors cannot be predicted from the signals. This explains why no switch can do much better than the best fusion on clean data.
+**4. On clean data, EEG and MEG are not more complementary than chance.** EEG and MEG often make mistakes on different trials. That leaves room, in theory, for a perfect switch that would always pick the right expert. But this room is no larger than if the two signals failed independently of each other: in fact they tend to fail on the same trials. This is consistent with the small gains of every switch over the best fusion on clean data. It does not mean that a switch cannot use the signals: when one modality is degraded, the learned switch gains by recognising the damaged trials.
 
 **5. Subtle distinctions remain hard.** Every method decodes famous vs unfamiliar faces above chance across participants, but only by a small margin (53–57 %).
 

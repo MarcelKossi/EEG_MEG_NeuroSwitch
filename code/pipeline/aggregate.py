@@ -44,7 +44,7 @@ def summarize(rows, metric):
         chance = 1 - (1 - acc["EEG"]) * (1 - acc["MEG"])
         lines.append(f"\nOracle EEG/MEG accuracy {acc['Oracle EEG/MEG'].mean() * 100:.1f}% vs "
                      f"{chance.mean() * 100:.1f}% expected if EEG and MEG errors were independent "
-                     "(the gap between the two = predictable complementarity).")
+                     "(the difference equals minus the covariance of the EEG and MEG errors).")
     lines.append("\n**Paired Wilcoxon signed-rank tests across subjects** "
                  f"(difference in {metric}, percentage points; Holm-corrected p within each switch)\n")
     lines.append("| Switch | vs | Mean diff | Wins/Subjects | p | p (Holm) |")
