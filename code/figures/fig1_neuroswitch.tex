@@ -1,0 +1,165 @@
+% Figure 1: the NeuroSwitch framework.
+% (a) Use on a new trial, steps 1-5 of the framework.
+% (b) Training of the gate without information leakage (one outer fold shown).
+% Compile from the repository root:
+%   pdflatex -output-directory=figures code/figures/fig1_neuroswitch.tex
+% Output: figures/fig1_neuroswitch.pdf
+% Notation as in the Methods. Colours (Okabe-Ito, colour-vision safe):
+% EEG orange, MEG blue, fused green, NeuroSwitch reddish purple; the rest is black and grey.
+\documentclass[border=2pt,10pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,bm}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,patterns}
+
+\definecolor{cEEG}{HTML}{E69F00}
+\definecolor{cMEG}{HTML}{0072B2}
+\definecolor{cFUS}{HTML}{009E73}
+\definecolor{cNS}{HTML}{CC79A7}
+\definecolor{cTRAIN}{gray}{0.85}
+\definecolor{cTEST}{gray}{0.35}
+
+\newcommand{\E}{\mathrm{E}}
+\newcommand{\M}{\mathrm{M}}
+\newcommand{\F}{\mathrm{F}}
+
+\begin{document}
+\begin{tikzpicture}[
+  font=\small,
+  >={Stealth[length=2.2mm,width=1.6mm]},
+  box/.style={draw, line width=0.6pt, minimum height=9mm, align=center, inner sep=3pt},
+  expert/.style={box, minimum width=27mm, line width=1pt},
+  arr/.style={->, line width=0.6pt},
+  lab/.style={font=\footnotesize, inner sep=1.5pt},
+  stepmark/.style={circle, fill=black, text=white, font=\footnotesize\bfseries, inner sep=0pt, minimum size=4.2mm},
+  cell/.style={draw=black, line width=0.4pt, minimum width=6.6mm, minimum height=3.6mm, inner sep=0pt, font=\footnotesize},
+  held/.style={fill=cNS!45, postaction={pattern=north east lines, pattern color=black!55}},
+  bigcell/.style={draw=black, line width=0.4pt, minimum width=10.5mm, minimum height=6mm, inner sep=0pt, font=\footnotesize, align=center},
+]
+
+%======================== (a) use on a new trial ========================
+\node[font=\normalsize\bfseries, anchor=north west] at (-1.45,2.55) {a};
+\node[font=\small, anchor=north west] at (-0.95,2.55) {Use on a new trial};
+
+% input trial
+\node[box, minimum width=22mm, minimum height=30mm] (trial) at (0,0)
+  {\textbf{Trial} $\mathbf X_i$\\[3pt]
+   EEG\\ 70 channels\\[2pt]
+   MEG\\ 306 channels};
+
+% step 1: experts
+\node[expert, draw=cEEG, fill=cEEG!12] (eeg)   at (3.75, 1.45) {EEG expert $f_{\E}$};
+\node[expert, draw=cMEG, fill=cMEG!12] (meg)   at (3.75, 0)    {MEG expert $f_{\M}$};
+\node[expert, draw=cFUS, fill=cFUS!12] (fused) at (3.75,-1.45) {Fused expert $f_{\F}$\\[-1pt]{\footnotesize (EEG + MEG)}};
+\node[stepmark] at ($(eeg.north west)+(-0.05,0.1)$) {1};
+
+\foreach \e in {eeg,meg,fused}
+  \draw[arr] (trial.east) -- (\e.west);
+
+% step 5: switch
+\node[box, draw=cNS, line width=1.1pt, minimum width=22mm, minimum height=40mm] (switch) at (8.55,0)
+  {\textbf{Switch}\\[3pt] uses the\\ output of\\ expert $m^\star(i)$};
+\node[stepmark] at ($(switch.north west)+(-0.05,0.1)$) {5};
+
+\draw[arr, draw=cEEG, line width=0.9pt] (eeg.east)   -- node[lab, above, pos=0.25, text=black] {$p_{i,\E}$} (eeg.east -| switch.west);
+\draw[arr, draw=cMEG, line width=0.9pt] (meg.east)   -- node[lab, above, pos=0.25, text=black] {$p_{i,\M}$} (meg.east -| switch.west);
+\draw[arr, draw=cFUS, line width=0.9pt] (fused.east) -- node[lab, above, pos=0.25, text=black] {$p_{i,\F}$} (fused.east -| switch.west);
+
+% output
+\node[box, minimum width=24mm] (dec) at (12.05,0)
+  {\textbf{Output}\\[2pt] $p^{\mathrm{NS}}_i=p_{i,m^\star(i)}$\\[2pt] $\hat y_i=\mathbf 1\!\left[p^{\mathrm{NS}}_i>\tfrac12\right]$};
+\draw[arr] (switch.east) -- (dec.west);
+
+% step 2: confidences (taken from the expert outputs)
+\coordinate (bus) at (6.05,0);
+\foreach \e in {eeg,meg,fused}
+  \fill ($(\e.east -| bus)$) circle (1.3pt);
+\draw[line width=0.6pt] ($(eeg.east -| bus)$) -- ($(fused.east -| bus)$);
+
+\node[box, minimum width=29mm] (conf) at (6.05,-4.25)
+  {Confidences $\bm\alpha_i$\\[2pt] $\alpha_{i,m}=|2p_{i,m}-1|$};
+\node[stepmark] at ($(conf.north west)+(-0.05,0.1)$) {2};
+\draw[arr] ($(fused.east -| bus)$) -- (conf.north);
+
+% step 2: signal quality
+\node[box, minimum width=29mm] (qual) at (0.55,-4.25)
+  {Signal quality $\mathbf q_i$\\[2pt]{\footnotesize noise level and}\\[-1pt]{\footnotesize peak-to-peak amplitude}\\[-1pt]{\footnotesize per sensor type}};
+\node[stepmark] at ($(qual.north west)+(-0.05,0.1)$) {2};
+\draw[arr] (trial.south) -- (trial.south |- qual.north);
+
+% steps 3 and 4: learned gate
+\node[box, draw=cNS, fill=cNS!10, line width=1.1pt, minimum width=40mm, minimum height=21mm] (gate) at (11.3,-4.25)
+  {\textbf{Learned gate}\\[3pt]
+   inputs $\mathbf g_i=(\bm\alpha_i,\mathbf q_i)$\\[2pt]
+   $\hat\eta_m(\mathbf g_i)$: probability that\\ expert $m$ is correct\\[2pt]
+   $m^\star(i)=\arg\max_{m}\hat\eta_m(\mathbf g_i)$};
+\node[stepmark] at ($(gate.north west)+(-0.05,0.1)$) {3};
+\node[stepmark] at ($(gate.south west)+(-0.05,-0.1)$) {4};
+
+\coordinate (J) at (8.0,-4.25);
+\draw[line width=0.6pt] (conf.east) -- (J);
+\draw[line width=0.6pt] (qual.south) -- ++(0,-0.5) -| (J);
+\fill (J) circle (1.3pt);
+\draw[arr] (J) -- node[lab, above] {$\mathbf g_i$} (gate.west);
+
+\draw[arr, draw=cNS, line width=1pt] (gate.north) -- ++(0,0.7) -| node[lab, above, pos=0.3, text=black] {$m^\star(i)$} (switch.south);
+
+%======================== (b) training without leakage ========================
+\def\yb{-6.0}
+\node[font=\normalsize\bfseries, anchor=north west] at (-1.45,\yb) {b};
+\node[font=\small, anchor=north west] at (-0.95,\yb) {Training of the gate without information leakage (one outer fold)};
+
+% ---- linear experts: inner leave-one-run-out ----
+\def\xL{1.05}      % x of run 1
+\def\yL{-7.75}     % y of inner fold 1
+\def\dx{0.74}
+\def\dy{0.42}
+\node[font=\footnotesize\bfseries, anchor=west] at (-1.1,\yL+0.95) {Linear experts: inner leave-one-run-out};
+\node[font=\footnotesize, anchor=east] at (\xL-0.45, \yL+0.45) {run};
+\foreach \r in {1,...,6}
+  \node[font=\footnotesize] at (\xL+\dx*\r-\dx, \yL+0.45) {\r};
+\foreach \k in {1,...,5}{
+  \node[font=\footnotesize, anchor=east] at (\xL-0.45, \yL-\dy*\k+\dy) {inner split \k};
+  \foreach \r in {1,...,5}{
+    \ifnum\r=\k
+      \node[cell, held] at (\xL+\dx*\r-\dx, \yL-\dy*\k+\dy) {};
+    \else
+      \node[cell, fill=cTRAIN] at (\xL+\dx*\r-\dx, \yL-\dy*\k+\dy) {};
+    \fi
+  }
+}
+\node[draw=black, line width=0.4pt, fill=cTEST, minimum width=6.6mm, minimum height=20.4mm, inner sep=0pt,
+      font=\footnotesize, text=white, align=center] at (\xL+\dx*5, \yL-\dy*2) {test};
+\node[font=\footnotesize, align=left, anchor=north west] at (-1.1, \yL-\dy*4-0.32)
+  {Experts trained on four runs predict the fifth; repeating\\
+   this for each run gives the held-out data that fit the gate.};
+
+% ---- EEGNet experts: validation run ----
+\def\xC{6.75}      % x of run 1
+\def\yC{-7.75}
+\def\dX{1.12}
+\node[font=\footnotesize\bfseries, anchor=west] at (\xC-0.55,\yL+0.95) {EEGNet experts: validation run};
+\node[font=\footnotesize, anchor=east] at (\xC-0.62, \yL+0.45) {run};
+\foreach \r in {1,...,6}
+  \node[font=\footnotesize] at (\xC+\dX*\r-\dX, \yL+0.45) {\r};
+\foreach \r in {1,...,4}
+  \node[bigcell, fill=cTRAIN] at (\xC+\dX*\r-\dX, \yC-0.12) {};
+\node[bigcell, held] at (\xC+\dX*4, \yC-0.12) {val.};
+\node[bigcell, fill=cTEST, text=white] at (\xC+\dX*5, \yC-0.12) {test};
+\node[font=\footnotesize, align=left, anchor=north west] at (\xC-0.55, \yC-0.6)
+  {One run per fold (val.), never the same twice, ends\\
+   training early and supplies the gate's training data;\\
+   the four remaining runs train the experts.};
+
+% ---- legend ----
+\def\yG{-11.0}
+\node[cell, fill=cTRAIN] (l1) at (-0.75,\yG) {};
+\node[font=\footnotesize, anchor=west] at ($(l1.east)+(0.08,0)$) {trains the experts};
+\node[cell, held] (l2) at (2.55,\yG) {};
+\node[font=\footnotesize, anchor=west] at ($(l2.east)+(0.08,0)$) {held-out predictions that fit the gate};
+\node[cell, fill=cTEST] (l3) at (8.4,\yG) {};
+\node[font=\footnotesize, anchor=west] at ($(l3.east)+(0.08,0)$) {test run, never used for training};
+
+\end{tikzpicture}
+\end{document}
