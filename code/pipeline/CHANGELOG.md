@@ -4,6 +4,8 @@
 
 **Addition, 18 Nov 2026:** `offline_checks.py` (sensitivity analysis with excluded subjects, and above-chance test). It reads the saved result files only, so the models and their results are unchanged.
 
+**Reporting change, 17 Dec 2026:** `aggregate.py` and `offline_checks.py` now print the sample standard deviation across subjects (`ddof=1`), as in the manuscript tables. They printed the population SD (`ddof=0`) before, so the SDs in the reports of `results/real_data/` are slightly smaller (for example 5.6 instead of 5.8 for the linear EEG expert). Means, tests and result files are unchanged.
+
 **Text change, 10 Dec 2026:** `aggregate.py` prints a corrected explanation after the oracle line: the difference between the oracle and the value expected under independent errors equals minus the covariance of the EEG and MEG errors; it does not measure whether the errors can be predicted. Computations and result files are unchanged.
 
 **Correction** (`classical_models.py`)

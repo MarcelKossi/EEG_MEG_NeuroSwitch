@@ -48,7 +48,7 @@ def compare(rows, metric="balanced_accuracy"):
     n = len(rows)
     lines = [f"Subjects: {n}", "", "| Model | Mean (%) | SD |", "|---|---|---|"]
     for m in A:
-        lines.append(f"| {m} | {A[m].mean() * 100:.1f} | {A[m].std() * 100:.1f} |")
+        lines.append(f"| {m} | {A[m].mean() * 100:.1f} | {A[m].std(ddof=1) * 100:.1f} |")
     lines += ["", "| Switch | vs | Mean diff | Wins | p | p (Holm) |", "|---|---|---|---|---|---|"]
     for s in SWITCHES:
         if s not in A:
@@ -77,7 +77,7 @@ def above_chance(rows, metric="balanced_accuracy"):
              "| Model | Mean (%) | SD | Subjects > 50 % | p (one-sided) | p (Holm) |",
              "|---|---|---|---|---|---|"]
     for (m, v, p), h in zip(stats, ph):
-        lines.append(f"| {m} | {v.mean() * 100:.1f} | {v.std() * 100:.1f} | {(v > 0.5).sum()}/{n} | {p:.4f} | {h:.4f} |")
+        lines.append(f"| {m} | {v.mean() * 100:.1f} | {v.std(ddof=1) * 100:.1f} | {(v > 0.5).sum()}/{n} | {p:.4f} | {h:.4f} |")
     return "\n".join(lines)
 
 

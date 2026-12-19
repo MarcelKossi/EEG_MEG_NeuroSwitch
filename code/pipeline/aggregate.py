@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""Group results across subjects: mean +- SD, paired Wilcoxon tests and the
+"""Group results across subjects: mean +- SD (sample SD, ddof=1, as in the manuscript), paired Wilcoxon tests and the
 chance-level oracle. Writes a Markdown table you can paste into the paper/slides.
 
 Usage:
@@ -39,7 +39,7 @@ def summarize(rows, metric):
         if np.all(np.isnan(v)):
             continue
         tag = " (upper bound, not a result)" if m.startswith("Oracle") else ""
-        lines.append(f"| {m}{tag} | {np.nanmean(v):.1f} | {np.nanstd(v):.1f} | {np.nanmin(v):.1f} | {np.nanmax(v):.1f} |")
+        lines.append(f"| {m}{tag} | {np.nanmean(v):.1f} | {np.nanstd(v, ddof=1):.1f} | {np.nanmin(v):.1f} | {np.nanmax(v):.1f} |")
     if "EEG" in acc and "MEG" in acc and "Oracle EEG/MEG" in acc:
         chance = 1 - (1 - acc["EEG"]) * (1 - acc["MEG"])
         lines.append(f"\nOracle EEG/MEG accuracy {acc['Oracle EEG/MEG'].mean() * 100:.1f}% vs "
